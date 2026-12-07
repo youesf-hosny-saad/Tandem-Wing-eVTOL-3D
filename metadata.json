@@ -1,0 +1,6 @@
+{
+  "name": "Tandem-Wing eVTOL 3D Viewer",
+  "description": "Interactive procedural Three.js 3D viewer for a tandem-wing electric VTOL aircraft with 8 counter-rotating ducted lift fans, dynamic flight modes, environments, and inspection tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

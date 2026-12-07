@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tandem-Wing eVTOL 3D Viewer</title>
+    <meta
+      name="description"
+      content="Interactive procedural Three.js 3D viewer for a tandem-wing electric VTOL aircraft with 8 counter-rotating ducted lift fans, flight modes, and inspection tools."
+    />
+    <meta property="og:title" content="Tandem-Wing eVTOL 3D Viewer" />
+    <meta
+      property="og:description"
+      content="Interactive procedural Three.js 3D viewer for a tandem-wing electric VTOL aircraft with 8 counter-rotating ducted lift fans, flight modes, and inspection tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" data-testid="evtol-viewport"></div>
+      <header id="hud-header" class="hud-header">
+        <div class="hud-brand">
+          <h1 id="hud-title">Atea Tandem-Wing eVTOL</h1>
+          <span id="hud-subtitle" class="hud-subtitle">8-Fan Hybrid Electric VTOL</span>
+        </div>
+        <div class="hud-actions">
+          <button id="lang-toggle" type="button" class="hud-btn" aria-label="Switch Language">
+            العربية
+          </button>
+          <button id="panel-toggle" type="button" class="hud-btn" aria-label="Toggle Controls">
+            Hide Panel
+          </button>
+        </div>
+      </header>
+      <div id="part-badge" class="part-badge hidden" role="status" aria-live="polite">
+        <span id="part-name" class="part-name"></span>
+        <span id="part-detail" class="part-detail"></span>
+        <button id="part-close" type="button" class="part-close" aria-label="Clear selection">×</button>
+      </div>
+      <div id="gui-mount" class="gui-mount"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

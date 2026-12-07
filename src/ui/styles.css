@@ -1,0 +1,218 @@
+/**
+ * @fileoverview Styles for the full-bleed WebGL viewport, top HUD header, part inspection badge, and RTL-ready lil-gui mount.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #dce2ea;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-header {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.hud-brand {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  background: rgba(16, 22, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #f4f1e8;
+}
+
+.hud-brand h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.hud-subtitle {
+  font-size: 12px;
+  color: #c9b084;
+  white-space: nowrap;
+}
+
+.hud-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 22, 30, 0.88);
+  color: #f4f1e8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.hud-btn:hover {
+  background: rgba(30, 41, 56, 0.96);
+  border-color: rgba(176, 141, 87, 0.65);
+}
+
+.hud-btn:focus-visible {
+  outline: 2px solid #2f8cff;
+  outline-offset: 2px;
+}
+
+.part-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(16, 22, 30, 0.92);
+  border: 1px solid rgba(47, 140, 255, 0.55);
+  border-radius: 10px;
+  color: #f4f1e8;
+  max-width: min(92vw, 560px);
+}
+
+.part-badge.hidden {
+  display: none;
+}
+
+.part-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.part-detail {
+  font-size: 12px;
+  color: #b7c4d6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.part-close {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #a9b5c7;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.part-close:hover {
+  color: #ffffff;
+}
+
+.gui-mount {
+  position: absolute;
+  top: 78px;
+  right: 16px;
+  z-index: 25;
+  max-height: calc(100vh - 98px);
+  overflow-y: auto;
+}
+
+.gui-mount.collapsed {
+  display: none;
+}
+
+[dir='rtl'] .gui-mount {
+  right: auto;
+  left: 16px;
+}
+
+/* lil-gui refinements + RTL alignment */
+.lil-gui.root {
+  --width: 276px;
+  --background-color: rgba(16, 22, 30, 0.92);
+  --text-color: #edf2f7;
+  --title-background-color: rgba(25, 34, 46, 0.96);
+  --title-text-color: #f2ede0;
+  --widget-color: #263242;
+  --hover-color: #334358;
+  --focus-color: #3c4f69;
+  --number-color: #62b0ff;
+  --string-color: #d9b882;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+[dir='rtl'] .lil-gui .title {
+  text-align: right;
+}
+
+[dir='rtl'] .lil-gui .controller > .name {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .hud-subtitle {
+    display: none;
+  }
+  .gui-mount {
+    top: 68px;
+    right: 10px;
+  }
+  [dir='rtl'] .gui-mount {
+    left: 10px;
+    right: auto;
+  }
+  .lil-gui.root {
+    --width: 244px;
+  }
+}
